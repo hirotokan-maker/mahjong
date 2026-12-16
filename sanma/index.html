@@ -157,7 +157,7 @@ const fmtN=v=>isNaN(v)?"":v.toLocaleString("ja-JP");
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 // ▼ Apps Script をウェブアプリとしてデプロイしたURL
 const API="https://script.google.com/macros/s/AKfycbwXiUJa4J8hWakEWmzLyTP4zYB3UraLWoPuJn_9dL5LsKLVjh2OvIUoCxjj6Mm5-ilK/exec";
-let KEY=store.get("sanma.key")||"";
+let KEY=store.get("sanma.key")||"sanma"; // 合言葉は自動で送る（入力不要）
 function askKey(again){
   const k=prompt((again?"合言葉が違うようです。\n":"")+"合言葉を入れてください（グループで共有されたもの）",KEY||"");
   if(k===null)return false; KEY=k.trim(); store.set("sanma.key",KEY); return true;
@@ -350,7 +350,6 @@ document.querySelector("nav").addEventListener("click",e=>{
 });
 
 renderRows();
-if(!KEY)askKey(false);
 loadAll();
 // アプリに戻ってきたら最新を取りに行く
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ready&&!busy)loadAll()});
